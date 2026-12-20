@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://damas-auto-repair.pages.dev"),
+  metadataBase: new URL("https://damasautorepair.com"),
   title: "Damas Auto Repair | Chantilly, VA",
   description:
     "Local auto repair, diagnostics, maintenance, brakes, exhaust repair, tune ups, timing chain and belt service, and tire care at 25358 Pleasant Valley Rd #120, Chantilly, VA 20152.",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "Damas Auto Repair | Chantilly, VA",
     description:
       "Local auto repair, diagnostics, maintenance, brakes, exhaust repair, tune ups, timing chain and belt service, and tire care in Chantilly, VA.",
-    url: "https://damas-auto-repair.pages.dev",
+    url: "https://damasautorepair.com",
     siteName: "Damas Auto Repair",
     images: [
       {
