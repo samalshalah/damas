@@ -116,6 +116,7 @@ export function Footer() {
               ))}
             </ul>
             <div className="pt-2 border-t border-zinc-800">
+              <a href={business.callUrl} className="block py-2 text-base font-semibold text-white hover:underline">Call Us {business.phone}</a>
               <a
                 href={business.mapUrl}
                 target="_blank"

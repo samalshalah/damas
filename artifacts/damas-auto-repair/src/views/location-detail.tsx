@@ -19,8 +19,6 @@ export default function LocationDetail({ id }: { id: string }) {
     );
   }
 
-  const encodedAddress = encodeURIComponent(`${loc.address}, ${loc.city}, ${loc.state} ${loc.zip}`);
-  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodedAddress}&output=embed&z=15`;
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
@@ -51,8 +49,8 @@ export default function LocationDetail({ id }: { id: string }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div className="rounded-3xl overflow-hidden border shadow-sm aspect-[4/3]">
               <iframe
-                title="Map of Damas Auto Repair Chantilly"
-                src={mapEmbedUrl}
+                title="Damas Auto Repair at Damas Auto LLC in Chantilly"
+                src={business.mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -75,6 +73,8 @@ export default function LocationDetail({ id }: { id: string }) {
                       <p className="font-semibold">Address</p>
                       <p className="text-muted-foreground">{loc.address}</p>
                       <p className="text-muted-foreground">{loc.city}, {loc.state} {loc.zip}</p>
+                      <p className="text-sm">Shared location with {business.dealershipName}</p>
+                      <a href={business.callUrl} className="block py-2 font-semibold text-primary hover:underline">Call Us {loc.phone}</a>
                       <a href={loc.mapUrl} target="_blank" rel="noreferrer" className="text-primary text-sm hover:underline mt-1 inline-block">Get Directions</a>
                     </div>
                   </li>

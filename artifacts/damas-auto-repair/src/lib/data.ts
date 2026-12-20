@@ -12,6 +12,13 @@ import {
 } from "lucide-react";
 
 export const business = {
+  phone: "571-751-0408",
+  get phoneNumber(): string {
+    return "+1" + this.phone.replace(/-/g, "");
+  },
+  get callUrl(): string {
+    return `tel:${this.phoneNumber}`;
+  },
   name: "Damas Auto Repair",
   shortName: "Damas",
   address: "25358 Pleasant Valley Rd #120",
@@ -19,7 +26,15 @@ export const business = {
   state: "VA",
   zip: "20152",
   area: "Chantilly and Northern Virginia",
-  mapUrl: "https://maps.google.com/?q=25358+Pleasant+Valley+Rd+%23120,+Chantilly,+VA+20152",
+  get mapQuery(): string {
+    return encodeURIComponent(`${this.dealershipName}, ${this.address}, ${this.city}, ${this.state} ${this.zip}`);
+  },
+  get mapUrl(): string {
+    return `https://www.google.com/maps/dir/?api=1&destination=${this.mapQuery}`;
+  },
+  get mapEmbedUrl(): string {
+    return `https://maps.google.com/maps?q=${this.mapQuery}&output=embed&z=17`;
+  },
   dealershipName: "Damas Auto LLC",
   dealershipUrl: "https://www.damasautova.com/",
   description:
@@ -545,7 +560,7 @@ export const locations: Location[] = [
     city: business.city,
     state: business.state,
     zip: business.zip,
-    phone: "Contact shop",
+    phone: business.phone,
     rating: 5,
     reviewCount: "Local shop",
     mapImage: "/images/damas/home-hero.webp",

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Car, CheckCircle2, Clock, MapPin, ShieldCheck, Star, Wrench } from "lucide-react";
+import { ArrowRight, Car, CheckCircle2, Clock, MapPin, Phone, ShieldCheck, Star, Wrench } from "lucide-react";
 import { business, services, specials } from "@/lib/data";
 import { motion } from "framer-motion";
 
@@ -27,22 +27,22 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground border border-primary/30 mb-6 text-sm font-medium">
+            <a href={business.mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground border border-primary/30 mb-6 text-sm font-medium hover:underline">
               <MapPin className="w-4 h-4 text-primary" />
               {business.address}, {business.city}, {business.state} {business.zip}
-            </div>
+            </a>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-display leading-tight tracking-tight mb-6">
               {business.name}
             </h1>
             <p className="text-lg md:text-xl text-zinc-300 mb-10 leading-relaxed max-w-2xl">
               Local auto repair in Chantilly for diagnostics, maintenance, brakes, alignment, exhaust systems, tune ups, timing chain and belt service, and tire care.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <Button asChild size="lg" className="h-14 px-8 text-base rounded-full shadow-lg" data-testid="button-hero-book">
                 <Link href="/contact">Request Repair Appointment</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 px-8 text-base rounded-full bg-transparent border-zinc-600 text-white hover:bg-zinc-800">
-                <a href={business.mapUrl} target="_blank" rel="noreferrer">Get Directions</a>
+                <a href={business.callUrl}><Phone className="size-4" /> Call Us {business.phone}</a>
               </Button>
             </div>
             <div className="mt-7 inline-flex max-w-xl flex-col gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:flex-row sm:items-center">

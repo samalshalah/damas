@@ -7,8 +7,6 @@ import { PageHero } from "@/components/layout/page-hero";
 
 export default function Locations() {
   const loc = locations[0];
-  const encodedAddress = encodeURIComponent(`${loc.address}, ${loc.city}, ${loc.state} ${loc.zip}`);
-  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodedAddress}&output=embed&z=15`;
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
@@ -32,8 +30,8 @@ export default function Locations() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div className="rounded-3xl overflow-hidden border shadow-sm aspect-[4/3] bg-zinc-200">
               <iframe
-                title="Map of Damas Auto Repair in Chantilly"
-                src={mapEmbedUrl}
+                title="Damas Auto Repair at Damas Auto LLC in Chantilly"
+                src={business.mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -51,6 +49,8 @@ export default function Locations() {
                   <div>
                     <p className="font-medium">{loc.address}</p>
                     <p className="text-muted-foreground">{loc.city}, {loc.state} {loc.zip}</p>
+                    <p className="text-sm">Shared location with {business.dealershipName}</p>
+                    <a href={business.callUrl} className="block py-2 font-semibold text-primary hover:underline">Call Us {loc.phone}</a>
                     <a href={business.mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary text-sm font-medium mt-2">
                       Open in Google Maps <ArrowRight className="w-4 h-4" />
                     </a>

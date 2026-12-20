@@ -50,7 +50,7 @@ export default function Contact() {
     console.log(values);
     toast({
       title: "Service Request Prepared",
-      description: "Please contact the shop directly to confirm appointment availability before visiting.",
+      description: `Call ${business.phone} to confirm appointment availability before visiting.`,
     });
     form.reset();
   }
@@ -69,7 +69,7 @@ export default function Contact() {
           { val: "Local", label: "Auto Repair" },
         ]}
         primaryCta={{ label: "Start Appointment Request", href: "#service-request" }}
-        secondaryCta={{ label: "Get Directions", href: business.mapUrl }}
+        secondaryCta={{ label: `Call Us ${business.phone}`, href: business.callUrl, tel: business.phoneNumber }}
       />
       <div id="service-request" className="container mx-auto px-4 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
@@ -77,6 +77,7 @@ export default function Contact() {
             <div className="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-sm border">
               <h3 className="text-2xl font-bold font-display mb-6 text-primary">{business.name}</h3>
               <div className="space-y-4">
+                <a href={business.callUrl} className="block text-lg font-semibold text-primary hover:underline">Call Us {business.phone}</a>
                 <div className="flex items-start gap-4">
                   <MapPin className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
                   <div>
