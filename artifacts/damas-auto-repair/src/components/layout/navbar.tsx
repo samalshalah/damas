@@ -343,7 +343,7 @@ export function Navbar() {
               className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl bg-white/8 px-2 text-xs font-semibold text-white transition-colors hover:bg-white/12"
               data-testid="mobile-sticky-call"
             >
-              <Phone className="h-5 w-5 text-primary" />
+              <Phone className="h-5 w-5" />
               <span>Call Us</span>
             </a>
             <a
@@ -353,7 +353,7 @@ export function Navbar() {
               className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl bg-white/8 px-2 text-xs font-semibold text-white transition-colors hover:bg-white/12"
               data-testid="mobile-sticky-directions"
             >
-              <MapPinned className="h-5 w-5 text-primary" />
+              <MapPinned className="h-5 w-5" />
               <span>Directions</span>
             </a>
             <Link
